@@ -21,8 +21,8 @@ const PAGE_UPDATED: Record<string, string> = {
   '/a-propos': '2026-07-18',
   '/carriere': '2026-07-18',
   '/blog': '2026-07-18',
-  '/contact': '2026-07-18',
-  '/services': '2026-10-31',
+  '/contact': '2026-11-30',
+  '/services': '2026-11-30',
 };
 
 /** Dernière révision des fiches de poste (reprise des 6 PDF sources). */
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages = services.map((s) => ({
     url: `${BASE_URL}/services/${s.slug}`,
-    lastModified: new Date('2026-10-31'),
+    lastModified: new Date(s.slug === 'etudes-de-prix' ? '2026-11-30' : '2026-10-31'),
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));

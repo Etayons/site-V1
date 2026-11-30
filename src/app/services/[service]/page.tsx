@@ -199,7 +199,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               ))}
             </div>
             <p className="mt-8 text-sm text-muted">
-              Vous êtes {service.slug === 'bim-revit' ? 'modeleur BIM' : 'ingénieur structure'} et souhaitez nous
+              Vous êtes {service.profilCandidat} et souhaitez nous
               rejoindre ?{' '}
               <Link href={`/carriere/${service.jobSlug}`} className="text-gold-onlight underline">
                 Voir la fiche de poste

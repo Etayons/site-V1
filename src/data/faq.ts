@@ -60,3 +60,21 @@ export const faqItems: FaqItem[] = [
       "Oui, c'est son fondement : salaires positionnés dans le haut du marché malgache de l'ingénierie, conditions de travail premium, formation continue et parcours de carrière structuré. Un partenariat durable ne se construit pas autrement.",
   },
 ];
+
+/**
+ * Questions reprises sur /services, dans l'ordre où le prospect se les pose
+ * avant de signer. Mêmes réponses que la FAQ générale : une seule source.
+ */
+const SERVICES_FAQ_QUESTIONS = [
+  "Comment se passe le pilotage d'une équipe à distance ?",
+  'Quelles sont les qualifications de vos équipes ?',
+  'Quelles garanties de sécurité et de confidentialité offrez-vous ?',
+  'Que se passe-t-il si le profil retenu ne convient pas ?',
+  'Comment sont fournis le matériel et les accès ?',
+];
+
+export const servicesFaqItems: FaqItem[] = SERVICES_FAQ_QUESTIONS.map((q) => {
+  const item = faqItems.find((i) => i.question === q);
+  if (!item) throw new Error(`Question absente de faqItems : ${q}`);
+  return item;
+});

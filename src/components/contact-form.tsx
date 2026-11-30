@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { getService } from '@/data/services';
+import { getMetier, isSituation } from '@/data/services';
 
 type Mode = 'entreprise' | 'candidat';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -29,7 +29,10 @@ function ContactFormInner() {
   const searchParams = useSearchParams();
   const initialMode: Mode = searchParams.get('mode') === 'candidat' ? 'candidat' : 'entreprise';
   // Prestation d'origine (?service=bim-revit), transmise à l'email et au tracking.
-  const service = getService(searchParams.get('service') ?? '');
+  const service = getMetier(searchParams.get('service') ?? '');
+  // Situation choisie sur /services (?situation=appel-offres), même usage.
+  const situationParam = searchParams.get('situation');
+  const situation = isSituation(situationParam) ? situationParam : undefined;
   const [mode, setMode] = useState<Mode>(initialMode);
   const [status, setStatus] = useState<Status>('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -66,6 +69,7 @@ function ContactFormInner() {
         `${isCompany ? 'Société' : 'Prénom'} : ${fields.secondField}`,
         `Email : ${fields.email}`,
         ...(isCompany && service ? [`Prestation : ${service.formValue}`] : []),
+        ...(isCompany && situation ? [`Situation : ${situation}`] : []),
         `${isCompany ? 'Téléphone' : 'Spécialité'} : ${fields.phoneOrSpecialty}`,
         ...(isCompany ? [] : [`Lien CV / portfolio : ${fields.cvLink}`]),
         '',
@@ -100,6 +104,7 @@ function ContactFormInner() {
         event: mode === 'entreprise' ? 'generate_lead' : 'application_submit',
         form_type: mode,
         service_interest: service?.slug ?? 'non_precise',
+        situation: situation ?? 'non_precise',
       });
       setStatus('sent');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -117,7 +122,7 @@ function ContactFormInner() {
     return (
       <div className="w-full rounded-xl border border-line bg-white p-12 text-center">
         <h2 className="text-2xl font-semibold text-marine">Message reçu.</h2>
-        <p className="mt-4 text-muted">Nous revenons vers vous sous 24h ouvrées.</p>
+        <p className="mt-4 text-muted">Nous revenons vers vous sous 1 jour ouvré.</p>
       </div>
     );
   }
@@ -250,7 +255,7 @@ function ContactFormInner() {
         </button>
       </div>
       <p className="mt-5 text-xs leading-6 text-muted">
-        Réponse sous 24h ouvrées.
+        Réponse sous 1 jour ouvré.
         <br />
         Vos données restent confidentielles et ne sont jamais transmises à des tiers.
       </p>
