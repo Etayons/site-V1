@@ -161,7 +161,7 @@ export const services: Service[] = [
       'Les accès à votre environnement commun de données et vos licences métier.',
       'Un interlocuteur désigné qui fixe les priorités et valide les livrables.',
     ],
-    prixDepuis: 'À partir de 700 € HT / mois',
+    prixDepuis: 'Sur devis',
     prixDetail:
       'Selon le diplôme et l’expérience du profil, sur la base de 140 heures par mois. Frais de gestion et d’équipement : 490 € HT par an.',
     jobSlug: 'bim-modeleur',
@@ -222,7 +222,7 @@ export const services: Service[] = [
       'Vos licences de calcul et de dessin.',
       'Un ingénieur référent qui fixe les priorités, relit et signe les livrables.',
     ],
-    prixDepuis: 'À partir de 1 500 € HT / mois',
+    prixDepuis: 'Sur devis',
     prixDetail:
       'Pour un ingénieur junior, sur la base de 140 heures par mois ; profils confirmés et seniors selon la grille. Frais de gestion et d’équipement : 490 € HT par an.',
     jobSlug: 'structure-ba',
