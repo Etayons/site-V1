@@ -74,10 +74,6 @@ const governanceItems = [
     title: 'Développement des talents',
     text: "Formation continue chaque mois aux méthodes françaises (Eurocodes, RE2020, évolutions du BIM) et aux outils (nouvelles versions, plug-ins Revit), certifications logicielles, mentorat par des seniors et parcours de carrière structuré. Un Relais qui progresse, c'est une compétence qui grandit au service de votre équipe.",
   },
-  {
-    title: 'Éthique du recrutement',
-    text: "Nous ne débauchons jamais au sein de vos équipes internes : nous les renforçons. Et les points qualité trimestriels inscrits au contrat entretiennent l'amélioration continue du service.",
-  },
 ];
 
 const steps = [
