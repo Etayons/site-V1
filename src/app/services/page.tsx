@@ -81,7 +81,10 @@ export default function ServicesPage() {
   return (
     <SituationProvider>
       {/* 1. « C'est pour moi ? » */}
-      <section id={HERO_ID} className="gridbg relative bg-marine pb-16 pt-32 text-white">
+      <section
+        id={HERO_ID}
+        className="gridbg relative flex flex-col justify-center bg-marine pb-16 pt-32 text-white lg:min-h-[100svh]"
+      >
         <div className="wrap">
           <EyebrowBadge>Prestations · Entreprises du bâtiment et bureaux d’études</EyebrowBadge>
           <h1 className="mt-5 max-w-4xl text-3xl font-bold leading-tight sm:text-5xl">
