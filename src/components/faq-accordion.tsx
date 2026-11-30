@@ -1,7 +1,7 @@
 'use client';
 
 import * as Accordion from '@radix-ui/react-accordion';
-import { faqItems } from '@/data/faq';
+import { faqItems, type FaqItem } from '@/data/faq';
 
 function PlusIcon() {
   return (
@@ -16,10 +16,15 @@ function PlusIcon() {
   );
 }
 
-export default function FaqAccordion() {
+interface FaqAccordionProps {
+  /** Questions affichées ; par défaut, la FAQ générale du site. */
+  items?: FaqItem[];
+}
+
+export default function FaqAccordion({ items = faqItems }: FaqAccordionProps) {
   return (
     <Accordion.Root type="multiple" className="mt-14">
-      {faqItems.map((item) => (
+      {items.map((item) => (
         <Accordion.Item
           key={item.question}
           value={item.question}

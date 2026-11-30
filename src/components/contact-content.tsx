@@ -103,7 +103,7 @@ export default function ContactContent() {
                 <a href="tel:+33609995388" className="block font-medium text-gold-dark no-underline">
                   +33 6 09 99 53 88
                 </a>
-                <p>Réponse sous 24h ouvrées.</p>
+                <p>Réponse sous 1 jour ouvré.</p>
               </InfoRow>
               <InfoRow icon={<ShieldIcon />} title="Cadre">
                 <p>Contrat-cadre B2B</p>
