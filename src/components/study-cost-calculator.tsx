@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 
 /**
@@ -38,7 +39,7 @@ export function StudyCostCalculator() {
           id="calc-heures"
           type="range"
           min={2}
-          max={30}
+          max={50}
           step={1}
           value={hours}
           onChange={(e) => setHours(Number(e.target.value))}
@@ -54,7 +55,7 @@ export function StudyCostCalculator() {
           id="calc-valeur"
           type="range"
           min={40}
-          max={200}
+          max={500}
           step={5}
           value={hourValue}
           onChange={(e) => setHourValue(Number(e.target.value))}
@@ -87,6 +88,9 @@ export function StudyCostCalculator() {
           Relais : premier palier publié, 700 € HT / mois (profil BIM), plus 490 € HT / an de frais de gestion,
           lissés sur 12 mois. Le prix dépend du métier et de l’expérience du profil. Ordre de grandeur, pas un devis.
         </p>
+        <Link href="/contact" className="btns mt-6">
+          Contactez-nous
+        </Link>
       </div>
     </div>
   );
