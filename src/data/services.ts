@@ -12,6 +12,14 @@
  * des livrables par Etayons.
  */
 
+/** Situations d'entrée de la page /services (paramètre ?situation=). */
+export const situations = ['appel-offres', 'poste-vacant', 'dirigeant'] as const;
+export type Situation = (typeof situations)[number];
+
+export function isSituation(value: string | null | undefined): value is Situation {
+  return situations.includes(value as Situation);
+}
+
 export interface Service {
   slug: string;
   /** Valeur transmise au formulaire de contact (?service=) et au tracking. */
@@ -31,11 +39,79 @@ export interface Service {
   prixDetail: string;
   /** Fiche de poste correspondante, pour le lien « profils recherchés ». */
   jobSlug: string;
+  /** Intitulé du profil, pour « Vous êtes … et souhaitez nous rejoindre ? ». */
+  profilCandidat: string;
+  /** Résumé de la carte sur /services : ce que le client confie au Relais. */
+  confie: string[];
+  /** Situations de /services où ce métier est mis en avant. */
+  situations: Situation[];
   /** Articles du blog liés, par slug. */
   articles: string[];
 }
 
 export const services: Service[] = [
+  {
+    slug: 'etudes-de-prix',
+    formValue: 'Études de prix et métrés',
+    menuLabel: 'Études de prix et métrés',
+    title: 'Un chargé d’études de prix dédié à votre entreprise',
+    metaTitle: 'Renfort études de prix et métrés gros œuvre et TCE',
+    metaDescription:
+      'Un chargé d’études de prix francophone, dédié à votre entreprise de gros œuvre ou TCE : analyse du DCE, métrés, DPGF, déboursés secs, consultation des sous-traitants. Vous gardez le prix final. Période test de 3 mois.',
+    intro:
+      'Un appel d’offres à rendre et personne pour le chiffrer ? Un Relais Etayons analyse le DCE, réalise les métrés et prépare votre DPGF, dans vos outils et avec vos prix. Vous gardez l’analyse, le prix final et la signature.',
+    besoins: [
+      'Un DCE de plusieurs centaines de pages est arrivé et la date limite approche.',
+      'C’est vous qui chiffrez, le soir, après vos journées de chantier.',
+      'Vous renoncez à des appels d’offres faute de temps pour les chiffrer.',
+      'Un poste de chargé d’études de prix est ouvert depuis des mois sans candidat convaincant.',
+    ],
+    livrables: [
+      {
+        title: 'Analyse et métrés',
+        items: [
+          'Lecture du DCE : exigences techniques, administratives et commerciales.',
+          'Métrés et quantitatifs gros œuvre et tous corps d’état, à partir des plans et des pièces écrites.',
+          'Relevé des incohérences entre plans, CCTP et DPGF, signalées avant la remise.',
+        ],
+      },
+      {
+        title: 'Chiffrage',
+        items: [
+          'Déboursés secs et sous-détails de prix, avec votre bibliothèque de prix et vos coefficients.',
+          'Consultation des fournisseurs et des sous-traitants, comparaison des offres reçues.',
+          'Ratios par ouvrage pour contrôler la cohérence du chiffrage.',
+        ],
+      },
+      {
+        title: 'Dossier de réponse',
+        items: [
+          'DPGF, DQE ou BPU remplis, prêts pour votre relecture.',
+          'Devis détaillé et éléments du mémoire technique et du planning prévisionnel.',
+          'Mise à jour de vos bases de prix et de vos gabarits au fil des dossiers.',
+        ],
+      },
+    ],
+    logiciels: ['Excel', 'Attic+', 'Batigest', 'QuoterPlan', 'AutoCAD (lecture de plans)', 'Revit (lecture de maquette)'],
+    entrees: [
+      'Le DCE et le calendrier de remise.',
+      'Votre bibliothèque de prix, vos coefficients et vos sous-détails types.',
+      'Les accès à votre logiciel de chiffrage et à vos licences.',
+      'Un interlocuteur qui fixe les priorités, arrête le prix final et signe l’offre.',
+    ],
+    prixDepuis: 'Sur devis',
+    prixDetail:
+      'Selon le diplôme et l’expérience du profil, sur la base de 140 heures par mois. Frais de gestion et d’équipement : 490 € HT par an.',
+    jobSlug: 'responsable-etudes-prix',
+    profilCandidat: 'chargé d’études de prix',
+    confie: [
+      'Métrés et quantitatifs à partir du DCE',
+      'DPGF, déboursés secs et sous-détails de prix',
+      'Consultation des fournisseurs et des sous-traitants',
+    ],
+    situations: ['appel-offres', 'dirigeant', 'poste-vacant'],
+    articles: ['liberer-dirigeant-etudes-de-prix-pme-btp', 'remplir-dpgf-sans-erreur'],
+  },
   {
     slug: 'bim-revit',
     formValue: 'BIM / Revit',
@@ -89,6 +165,13 @@ export const services: Service[] = [
     prixDetail:
       'Selon le diplôme et l’expérience du profil, sur la base de 140 heures par mois. Frais de gestion et d’équipement : 490 € HT par an.',
     jobSlug: 'bim-modeleur',
+    profilCandidat: 'modeleur BIM',
+    confie: [
+      'Maquettes LOD 200 à 400 selon votre convention',
+      'Plans de production, nomenclatures, exports IFC',
+      'Détection de clashs sous Navisworks',
+    ],
+    situations: ['poste-vacant', 'appel-offres'],
     articles: ['bim-niveau-2-conventions-licences', 'rgpd-confidentialite-relais-dedie'],
   },
   {
@@ -143,10 +226,107 @@ export const services: Service[] = [
     prixDetail:
       'Pour un ingénieur junior, sur la base de 140 heures par mois ; profils confirmés et seniors selon la grille. Frais de gestion et d’équipement : 490 € HT par an.',
     jobSlug: 'structure-ba',
+    profilCandidat: 'ingénieur structure',
+    confie: [
+      'Notes de calcul selon les Eurocodes',
+      'Plans de coffrage et d’armatures',
+      'Relus et signés par vos ingénieurs',
+    ],
+    situations: ['poste-vacant', 'appel-offres'],
     articles: ['eurocodes-madagascar-double-competence', 'penurie-dessinateurs-projeteurs-cout-recrutement'],
   },
 ];
 
 export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);
+}
+
+/**
+ * Carte d'un métier sur /services. Les métiers qui ont une page de détail
+ * viennent de `services` ; les autres (sans page pour l'instant) sont décrits
+ * ici à partir des fiches de poste de `jobs.ts`, et mènent au formulaire.
+ */
+export interface MetierCarte {
+  slug: string;
+  formValue: string;
+  menuLabel: string;
+  prixDepuis: string;
+  confie: string[];
+  logiciels: string[];
+  situations: Situation[];
+  /** Page de détail, si elle existe. Sinon la carte mène à /contact. */
+  hasPage: boolean;
+  /** Mention de public visé, affichée en badge. */
+  cible?: string;
+}
+
+const metiersSansPage: MetierCarte[] = [
+  {
+    slug: 'economiste',
+    formValue: 'Économiste de la construction',
+    menuLabel: 'Économiste de la construction',
+    prixDepuis: 'Sur devis',
+    confie: [
+      'Métrés et trames de DPGF',
+      'CCTP et notices descriptives',
+      'Déboursés secs et prix de revient',
+    ],
+    logiciels: ['Excel', 'AutoCAD'],
+    situations: ['appel-offres', 'poste-vacant', 'dirigeant'],
+    hasPage: false,
+  },
+  {
+    slug: 'dessin',
+    formValue: 'Dessin et DAO',
+    menuLabel: 'Dessin et DAO',
+    prixDepuis: 'Sur devis',
+    confie: [
+      'Plans d’exécution et de détail',
+      'Mise au propre de relevés et de croquis',
+      'Plans de synthèse 2D',
+    ],
+    logiciels: ['AutoCAD', 'Revit', 'vos gabarits et cartouches'],
+    situations: ['appel-offres', 'poste-vacant', 'dirigeant'],
+    hasPage: false,
+  },
+  {
+    slug: 'vrd',
+    formValue: 'Études VRD',
+    menuLabel: 'Études VRD',
+    prixDepuis: 'Sur devis',
+    confie: [
+      'Plans de voirie, réseaux EP / EU et éclairage',
+      'Profils en long et en travers, cubatures',
+      'CCTP, DPGF et estimatifs VRD',
+    ],
+    logiciels: ['AutoCAD', 'Civil 3D', 'Mensura', 'Covadis'],
+    situations: ['poste-vacant'],
+    hasPage: false,
+  },
+];
+
+function toCarte(s: Service): MetierCarte {
+  return {
+    slug: s.slug,
+    formValue: s.formValue,
+    menuLabel: s.menuLabel,
+    prixDepuis: s.prixDepuis,
+    confie: s.confie,
+    logiciels: s.logiciels,
+    situations: s.situations,
+    hasPage: true,
+    cible: s.slug === 'etudes-de-prix' ? 'Pour les entreprises de gros œuvre et TCE' : undefined,
+  };
+}
+
+/** Ordre d'affichage sur /services : le métier prioritaire de l'ICP en premier. */
+const ORDRE_CARTES = ['etudes-de-prix', 'economiste', 'dessin', 'bim-revit', 'structure-beton-arme', 'vrd'];
+
+export const metiersCartes: MetierCarte[] = [...services.map(toCarte), ...metiersSansPage].sort(
+  (a, b) => ORDRE_CARTES.indexOf(a.slug) - ORDRE_CARTES.indexOf(b.slug),
+);
+
+/** Métier transmis par ?service= au formulaire de contact (avec ou sans page de détail). */
+export function getMetier(slug: string): MetierCarte | undefined {
+  return metiersCartes.find((m) => m.slug === slug);
 }
