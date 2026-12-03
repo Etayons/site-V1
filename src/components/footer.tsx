@@ -73,11 +73,11 @@ export default function Footer() {
               Navigation
             </h2>
             <ul className="m-0 mt-2 flex list-none flex-col p-0 text-sm">
-              <li><Link href="/" className="navl text-white/70">Accueil</Link></li>
-              <li><Link href="/a-propos" className="navl text-white/70">À propos</Link></li>
-              <li><Link href="/carriere" className="navl text-white/70">Carrière</Link></li>
-              <li><Link href="/blog" className="navl text-white/70">Blog</Link></li>
-              <li><Link href="/contact" className="navl text-white/70">Contact</Link></li>
+              <li><Link href="/" className="navl min-h-8 text-white/70">Accueil</Link></li>
+              <li><Link href="/a-propos" className="navl min-h-8 text-white/70">À propos</Link></li>
+              <li><Link href="/carriere" className="navl min-h-8 text-white/70">Carrière</Link></li>
+              <li><Link href="/blog" className="navl min-h-8 text-white/70">Blog</Link></li>
+              <li><Link href="/contact" className="navl min-h-8 text-white/70">Contact</Link></li>
             </ul>
           </nav>
           <nav aria-labelledby="footer-prestations">
@@ -90,7 +90,7 @@ export default function Footer() {
                 <li key={m.slug}>
                   <Link
                     href={m.hasPage ? `/services/${m.slug}` : `/contact?service=${m.slug}`}
-                    className="navl text-white/70"
+                    className="navl min-h-8 text-white/70"
                   >
                     {m.menuLabel}
                   </Link>
@@ -105,7 +105,7 @@ export default function Footer() {
             <ul className="m-0 mt-2 flex list-none flex-col p-0 text-sm">
               {jobs.map((job) => (
                 <li key={job.slug}>
-                  <Link href={`/carriere/${job.slug}`} className="navl text-white/70">
+                  <Link href={`/carriere/${job.slug}`} className="navl min-h-8 text-white/70">
                     {job.title}
                   </Link>
                 </li>
