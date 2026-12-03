@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { jobs } from '@/data/jobs';
-import { services } from '@/data/services';
+import { metiersCartes } from '@/data/services';
 
 const guarantees = ['Essai de 3 mois', 'Remplacement sous 30 jours', 'NDA et RGPD'];
 
@@ -85,10 +85,14 @@ export default function Footer() {
               Nos prestations
             </h2>
             <ul className="m-0 mt-2 flex list-none flex-col p-0 text-sm">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="navl text-white/70">
-                    {s.menuLabel}
+              {/* Mêmes métiers, même ordre et mêmes liens que les cartes de /services */}
+              {metiersCartes.map((m) => (
+                <li key={m.slug}>
+                  <Link
+                    href={m.hasPage ? `/services/${m.slug}` : `/contact?service=${m.slug}`}
+                    className="navl text-white/70"
+                  >
+                    {m.menuLabel}
                   </Link>
                 </li>
               ))}
